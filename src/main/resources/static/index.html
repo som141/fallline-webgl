@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1220">
+  <title>낙하선 · 블록 퍼즐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <h1>낙하선 <span>블록 퍼즐</span></h1>
+      </div>
+      <p>블록을 쌓고, 줄을 지우고, 기록을 남기세요.</p>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="station" aria-labelledby="game-heading">
+      <div class="section-heading"><h2 id="game-heading">게임</h2><strong id="hud-status" class="state" aria-live="polite">대기</strong></div>
+      <form id="start-form" class="start-form">
+        <label for="nickname-input">닉네임</label>
+        <input id="nickname-input" name="nickname" maxlength="20" placeholder="1~20자 입력" autocomplete="off" required>
+        <button id="btn-start" class="primary">시작</button>
+      </form>
+      <div id="game-stage" tabindex="-1" data-game-status="READY">
+        <div class="playfield">
+          <div id="canvas-frame">
+            <canvas id="game-canvas" aria-label="10열 20행 블록 퍼즐 보드"></canvas>
+            <div id="game-overlay" class="overlay">
+              <strong id="overlay-title">플레이 준비</strong>
+              <p id="overlay-text">닉네임을 입력해 게임을 시작하세요.</p>
+              <button id="btn-retry-submit" type="button" class="primary" hidden>기록 다시 등록</button>
+            </div>
+          </div>
+          <aside class="hud" aria-label="현재 게임">
+            <div class="score"><span>점수</span><strong id="hud-score">0</strong></div>
+            <dl class="stats">
+              <div><dt>레벨</dt><dd id="hud-level">1</dd></div>
+              <div><dt>지운 줄</dt><dd id="hud-lines">0</dd></div>
+              <div><dt>경과 시간</dt><dd id="hud-time">00:00.0</dd></div>
+            </dl>
+            <div class="preview"><span>다음 블록</span><div id="next-piece-preview" data-piece-type="" role="img" aria-label="다음 블록 없음"></div></div>
+            <div class="game-actions">
+              <button id="btn-pause" type="button" disabled>일시정지</button>
+              <button id="btn-restart" type="button" disabled>재시작</button>
+            </div>
+          </aside>
+        </div>
+        <div class="touch-controls" aria-label="터치 조작">
+          <button type="button" data-move="left" aria-label="왼쪽">←</button>
+          <button type="button" data-move="right" aria-label="오른쪽">→</button>
+          <button type="button" data-move="rotate" aria-label="회전">↻</button>
+          <button type="button" data-move="soft" aria-label="한 칸 내리기">↓</button>
+          <button type="button" data-move="hard" aria-label="바로 내리기">⇊</button>
+        </div>
+        <div class="key-guide" aria-label="키보드 조작">
+          <span><kbd>←</kbd> <kbd>→</kbd> 이동</span>
+          <span><kbd>↑</kbd> 회전</span>
+          <span><kbd>↓</kbd> 내리기</span>
+          <span><kbd>Space</kbd> 바로 내리기</span>
+          <span><kbd>P</kbd> 일시정지</span>
+          <span><kbd>R</kbd> 재시작</span>
+        </div>
+      </div>
+      <p id="status-banner" class="banner" role="status" hidden></p>
+      <p id="error-banner" class="banner error" role="alert" hidden></p>
+    </section>
+
+    <section class="station records" aria-labelledby="records-heading">
+      <div class="section-heading"><h2 id="records-heading">플레이 기록</h2></div>
+      <div id="record-tabs" class="tabs" role="tablist" aria-label="기록 보기">
+        <button type="button" role="tab" aria-selected="true" aria-controls="panel-leaderboard" id="tab-leaderboard">전체 랭킹</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-personal" id="tab-personal">개인 기록</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-all-records" id="tab-all-records">전체 목록</button>
+      </div>
+      <div id="panel-leaderboard" class="record-panel" role="tabpanel" aria-labelledby="tab-leaderboard" tabindex="0">
+        <div class="panel-intro"><p id="leaderboard-count" aria-live="polite">상위 10명</p><button type="button" class="quiet" id="btn-refresh">새로고침</button></div>
+        <p id="leaderboard-message" class="record-message" role="status" hidden></p>
+        <div id="leaderboard-table" class="table-wrap"></div>
+      </div>
+      <div id="panel-personal" class="record-panel" role="tabpanel" aria-labelledby="tab-personal" tabindex="0" hidden>
+        <form id="personal-form" class="personal-form">
+          <label for="personal-search-input">닉네임</label>
+          <input id="personal-search-input" maxlength="20" placeholder="닉네임 입력" autocomplete="off" required>
+          <button id="btn-personal-search">조회</button>
+        </form>
+        <p id="personal-message" class="record-message" role="status"></p>
+        <dl id="personal-best-summary" class="personal-summary" hidden></dl>
+        <div id="personal-table" class="table-wrap"></div>
+      </div>
+      <div id="panel-all-records" class="record-panel" role="tabpanel" aria-labelledby="tab-all-records" tabindex="0" hidden>
+        <div class="panel-intro"><p id="records-count">최신 등록순</p><button type="button" class="quiet" id="btn-refresh-all">새로고침</button></div>
+        <p id="all-records-message" class="record-message" role="status" hidden></p>
+        <div id="all-records-table" class="table-wrap"></div>
+      </div>
+      <footer class="records-footer">플레이 시간은 서버 기준이며 일시정지 시간이 포함됩니다.</footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -60,3 +60,5 @@ Node.js 20 이상에서 `npm test`를 실행하면 게임 규칙과 직교 투�
 | WebGL 및 직교 투영 | `src/main/resources/static/js/render/` |
 | 애플리케이션·UI·HTTP 클라이언트 | `src/main/resources/static/js/app.js`, `ui/`, `api/` |
 | REST API와 영속화 | `src/main/java/com/grapics/tetris/game/` |
+
+게임 규칙과 렌더링, API 계약, 검증 시나리오는 [상세 설계서](docs/design.md)와 [QA 검증표](docs/qa-matrix.md)에 정리했습니다.

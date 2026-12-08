@@ -1,0 +1,7 @@
+/.orca/local/
+/output/
+/target/
+/node_modules/
+/data/
+*.mv.db
+*.trace.db
